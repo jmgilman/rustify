@@ -18,7 +18,7 @@ pub trait Client {
 
     /// This method provides a common interface to
     /// [Endpoints][crate::endpoint::Endpoint] for execution.
-    #[instrument(skip(self, req), fields(uri=%req.uri(), method=%req.method()), err)]
+    #[instrument(skip(self, req), fields(method=%req.method()), err)]
     fn execute(&self, req: Request<Vec<u8>>) -> Result<Response<Vec<u8>>, ClientError> {
         debug!(
             name: "sending_request",

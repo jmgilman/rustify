@@ -27,7 +27,7 @@ pub trait Client: Sync + Send {
     // TODO: remove the allow when the upstream clippy issue is fixed:
     // <https://github.com/rust-lang/rust-clippy/issues/12281>
     #[allow(clippy::blocks_in_conditions)]
-    #[instrument(skip(self, req), fields(uri=%req.uri(), method=%req.method()), err)]
+    #[instrument(skip(self, req), fields(method=%req.method()), err)]
     async fn execute(&self, req: Request<Vec<u8>>) -> Result<Response<Vec<u8>>, ClientError> {
         debug!(
             name: "sending_request",

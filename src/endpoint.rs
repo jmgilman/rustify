@@ -68,12 +68,12 @@ impl<E: Endpoint, M: MiddleWare> Endpoint for MutatedEndpoint<'_, E, M> {
         self.endpoint.body()
     }
 
-    #[instrument(skip(self), err)]
+    #[instrument(skip(self, base), err)]
     fn url(&self, base: &str) -> Result<http::Uri, ClientError> {
         self.endpoint.url(base)
     }
 
-    #[instrument(skip(self), err)]
+    #[instrument(skip(self, base), err)]
     fn request(&self, base: &str) -> Result<Request<Vec<u8>>, ClientError> {
         let mut req = crate::http::build_request(
             base,
@@ -205,14 +205,14 @@ pub trait Endpoint: Send + Sync + Sized {
     }
 
     /// Returns the full URL address of the endpoint using the base address.
-    #[instrument(skip(self), err)]
+    #[instrument(skip(self, base), err)]
     fn url(&self, base: &str) -> Result<http::Uri, ClientError> {
         crate::http::build_url(base, &self.path(), self.query()?)
     }
 
     /// Returns a [Request] containing all data necessary to execute against
     /// this endpoint.
-    #[instrument(skip(self), err)]
+    #[instrument(skip(self, base), err)]
     fn request(&self, base: &str) -> Result<Request<Vec<u8>>, ClientError> {
         crate::http::build_request(
             base,
