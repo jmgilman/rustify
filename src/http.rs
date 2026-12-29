@@ -33,7 +33,7 @@ pub fn build_query(object: &impl Serialize) -> Result<String, ClientError> {
 }
 
 /// Builds a [Request] using the given [Endpoint][crate::Endpoint] and base URL.
-#[instrument(skip(query, data), err)]
+#[instrument(skip(base, path, query, data), err)]
 pub fn build_request(
     base: &str,
     path: &str,
@@ -59,7 +59,7 @@ pub fn build_request(
 
 /// Combines the given base URL, relative path, and optional query parameters
 /// into a single [Uri].
-#[instrument(skip(query), err)]
+#[instrument(skip(base, path, query), err)]
 pub fn build_url(base: &str, path: &str, query: Option<String>) -> Result<Uri, ClientError> {
     let mut url = Url::parse(base).map_err(|e| ClientError::UrlParseError { source: e })?;
     url.path_segments_mut().unwrap().extend(path.split('/'));
